@@ -6,6 +6,7 @@ import { AppHeader } from '@/shared/components/AppHeader';
 import { LandingPage } from '@/features/reportCatalog/LandingPage';
 import { theme } from '@/shared/theme/theme';
 import { queryClient } from './queryClient';
+import { ROUTES } from './routes';
 
 // The data grid is only needed on the detail route; splitting it keeps the landing page bundle small.
 const ReportDetailPage = lazy(() =>
@@ -30,9 +31,9 @@ export function App() {
             <AppHeader />
             <Suspense fallback={<RouteFallback />}>
               <Routes>
-                <Route path="/" element={<LandingPage />} />
-                <Route path="/reports/:reportId" element={<ReportDetailPage />} />
-                <Route path="*" element={<Navigate to="/" replace />} />
+                <Route path={ROUTES.reports} element={<LandingPage />} />
+                <Route path={ROUTES.reportDetailPattern} element={<ReportDetailPage />} />
+                <Route path="*" element={<Navigate to={ROUTES.reports} replace />} />
               </Routes>
             </Suspense>
           </Box>

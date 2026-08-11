@@ -3,6 +3,7 @@ import TableChartIcon from '@mui/icons-material/TableChart';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { useNavigate } from 'react-router-dom';
 import { formatTimestamp } from '@/shared/formatDate';
+import { ROUTES } from '@/app/routes';
 import type { ReportMetadata } from '../types';
 
 interface ReportCardProps {
@@ -15,7 +16,7 @@ export function ReportCard({ report }: ReportCardProps) {
   return (
     <Card sx={{ height: '100%' }}>
       <CardActionArea
-        onClick={() => navigate(`/reports/${report.id}`)}
+        onClick={() => navigate(ROUTES.reportDetail(report.id))}
         sx={{ height: '100%', alignItems: 'stretch' }}
       >
         <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 1.5, height: '100%', p: 2.5 }}>
