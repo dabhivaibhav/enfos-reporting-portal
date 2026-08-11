@@ -1,0 +1,12 @@
+# Normalise line endings so the run scripts work on every platform.
+* text=auto
+
+# Shell scripts must keep LF or they fail with "bad interpreter: ^M".
+*.sh text eol=lf
+mvnw text eol=lf
+
+# Windows scripts need CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+*.jar binary
