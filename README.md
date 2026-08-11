@@ -8,30 +8,53 @@ Three reports are available: **Users**, **Departments**, and **Projects**.
 
 ## Quick start (single command)
 
+Pick whichever path suits the machine — both build and run the **whole stack** from a clean checkout.
+
+### Option A — Docker (nothing installed but Docker)
+
 ```bash
 docker compose up --build
 ```
 
-Then open **http://localhost:3000**.
+### Option B — no Docker (JDK 17+ and Node 20+)
+
+macOS / Linux:
+
+```bash
+./run.sh
+```
+
+Windows:
+
+```bash
+run.bat
+```
+
+Either way, open **http://localhost:3000**.
 
 | Service | URL |
 |---|---|
 | Frontend | http://localhost:3000 |
 | Backend API | http://localhost:8080 |
 
-The frontend waits for the backend's healthcheck to pass before starting, so the first page load already has a live API behind it. Stop everything with `docker compose down`.
+Stop with `docker compose down` (Option A) or `Ctrl+C` (Option B).
 
 ### Prerequisites
 
-- **Docker Desktop** (Compose v2). Nothing else — Java and Node are supplied by the images.
+| Option | Required | Explicitly *not* required |
+|---|---|---|
+| **A — Docker** | Docker Desktop (Compose v2) | Java, Node |
+| **B — scripts** | JDK 17+, Node 20+ | Docker, Maven |
+
+Maven is never required: the project ships the Maven wrapper (`mvnw`), which downloads the correct Maven version on first run. npm ships with Node, and React is installed by `npm install` — neither is a separate prerequisite.
+
+Both scripts check for Java and Node up front and fail with a clear message rather than a stack trace if either is missing.
 
 ---
 
-## Running locally without Docker
+## Running the services individually
 
-Useful for iterating on the code. Requires **JDK 17+** and **Node 20+**.
-
-Backend (from `backend/`):
+Useful when iterating on one side. Backend (from `backend/`):
 
 ```bash
 ./mvnw spring-boot:run
@@ -44,6 +67,8 @@ npm install && npm run dev
 ```
 
 The dev server runs on http://localhost:3000 and talks to http://localhost:8080 by default. Override with `VITE_API_BASE_URL` if your API runs elsewhere.
+
+> On Windows PowerShell the wrapper is invoked as `.\mvnw` (backslash); `./mvnw` is Git Bash syntax.
 
 ---
 
