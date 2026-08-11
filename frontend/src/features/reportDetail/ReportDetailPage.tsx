@@ -2,6 +2,7 @@ import { Box, Breadcrumbs, Button, Container, Link as MuiLink, Stack, Typography
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ErrorState } from '@/shared/components/StateViews';
+import { ROUTES } from '@/app/routes';
 import { useReports } from '@/features/reportCatalog/useReports';
 import { ReportTable } from './components/ReportTable';
 import { getReportDefinition } from './reportRegistry';
@@ -26,7 +27,7 @@ function UnknownReport({ reportId }: { reportId?: string }) {
         title="Report not found"
         message={`There is no report called "${reportId ?? ''}" in this portal.`}
       />
-      <Button startIcon={<ArrowBackIcon />} onClick={() => navigate('/')} sx={{ mt: 2 }}>
+      <Button startIcon={<ArrowBackIcon />} onClick={() => navigate(ROUTES.reports)} sx={{ mt: 2 }}>
         Back to reports
       </Button>
     </Container>
@@ -53,7 +54,7 @@ function ReportDetailContent({ reportId, definition }: ReportDetailContentProps)
   return (
     <Container maxWidth="lg" sx={{ py: { xs: 3, md: 5 } }}>
       <Breadcrumbs sx={{ mb: 1.5 }}>
-        <MuiLink component={Link} to="/" underline="hover" color="inherit" variant="body2">
+        <MuiLink component={Link} to={ROUTES.reports} underline="hover" color="inherit" variant="body2">
           Reports
         </MuiLink>
         <Typography variant="body2" color="text.primary">
@@ -76,7 +77,7 @@ function ReportDetailContent({ reportId, definition }: ReportDetailContentProps)
         </Stack>
         <Button
           component={Link}
-          to="/"
+          to={ROUTES.reports}
           startIcon={<ArrowBackIcon />}
           variant="outlined"
           sx={{ flexShrink: 0 }}

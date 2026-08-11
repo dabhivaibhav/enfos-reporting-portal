@@ -196,9 +196,3 @@ Nine component tests covering the landing page (render, search filter, no-match 
 - **Test coverage is deliberately narrow** — the endpoint contracts and the UI states named in the brief, rather than exhaustive unit tests. This is a time-boxed exercise.
 - **Projects can have a null end date** (still running). The table renders these as `—` rather than hiding the column.
 - **`Instant`/`LocalDate` serialise as ISO-8601 strings**, not epoch numbers, so the payload stays readable and the client formats for display.
-
----
-
-## Screenshots
-
-_Add captures of the landing page, a report table, and the error state here._
