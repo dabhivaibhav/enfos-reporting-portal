@@ -18,7 +18,8 @@ export function ReportSearchBar({ value, onChange, resultCount }: ReportSearchBa
       fullWidth
       inputProps={{ 'aria-label': 'Search reports by name' }}
       helperText={value ? `${resultCount} matching report${resultCount === 1 ? '' : 's'}` : ' '}
-      sx={{ maxWidth: { sm: 360 }, bgcolor: 'background.paper' }}
+      // Background belongs on the input itself; on the root it also paints the helper text slot.
+      sx={{ maxWidth: { sm: 360 }, '& .MuiOutlinedInput-root': { bgcolor: 'background.paper' } }}
       InputProps={{
         startAdornment: (
           <InputAdornment position="start">
