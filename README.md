@@ -6,6 +6,28 @@ Three reports are available: **Users**, **Departments**, and **Projects**.
 
 ---
 
+## Screenshots
+
+**Landing page** — the report catalogue, with row counts and last-updated times.
+
+![Landing page](screenshots/01-landing-page.png)
+
+**Search** — filters the catalogue by report name as you type.
+
+![Searching the report catalogue](screenshots/02-search-filter.png)
+
+**Report table** — sortable columns, pagination, status chips, and `—` where a project has no end date.
+
+![Projects report](screenshots/05-projects-report.png)
+
+**Not found** — an unknown report id renders an error with a route back.
+
+![Unknown report](screenshots/06-report-not-found.png)
+
+The remaining captures — [Users](screenshots/03-users-report.png) and [Departments](screenshots/04-departments-report.png) — are in [`screenshots/`](screenshots).
+
+---
+
 ## Quick start (single command)
 
 Pick whichever path suits the machine — both build and run the **whole stack** from a clean checkout.
