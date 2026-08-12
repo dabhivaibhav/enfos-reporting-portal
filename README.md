@@ -196,7 +196,7 @@ Backend (from `backend/`):
 ./mvnw test
 ```
 
-Four MockMvc tests: one per endpoint, asserting status and that every required column is present in the payload.
+Five MockMvc tests across four classes: one per endpoint asserting status and that every required column is present in the payload, plus a check that an unknown report path returns a 404 rather than being converted into a 500 by the global handler.
 
 Frontend (from `frontend/`):
 
